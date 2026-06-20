@@ -1,4 +1,5 @@
-('C:\\Users\\ankit\\Documents\\RightDock\\build\\RightDock\\PYZ-00.pyz',
+('C:\\Users\\ankit\\Documents\\Right Dock '
+ 'Updated\\build\\RightDock\\PYZ-00.pyz',
  [('PIL',
    'C:\\Users\\ankit\\AppData\\Roaming\\Python\\Python314\\site-packages\\PIL\\__init__.py',
    'PYMODULE'),

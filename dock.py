@@ -167,6 +167,16 @@ def load_icon(ico_path: str, size: int = ICON_SZ):
         if frames:
             img = min(frames, key=lambda f: abs(f.size[0] - size))
         img   = img.convert("RGBA").resize((size, size), Image.LANCZOS)
+        # The dock punches transparency via an exact color-key match against
+        # the canvas bg. Anti-aliased icon edges have semi-transparent alpha,
+        # which Tk blends with that bg color BEFORE the color-key check runs —
+        # producing a dark halo around icons since the blended pixel no
+        # longer matches the key exactly. Collapsing alpha to a hard 0/255
+        # mask means every pixel is either pure bg (gets keyed out) or pure
+        # icon color (no blend), eliminating the halo.
+        r, g, b, a = img.split()
+        a = a.point(lambda v: 255 if v >= 128 else 0)
+        img   = Image.merge("RGBA", (r, g, b, a))
         photo = ImageTk.PhotoImage(img)
         _photo_cache[key] = photo
         return photo
